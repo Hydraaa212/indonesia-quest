@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wonderful Indonesia Quest</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Nunito+Sans:wght@400;700;800&display=swap">
+<style>
+:root{--bg:#f2f7fa;--card:#fff;--tx:#14213d;--mu:#55657f;--ac:#0e7c86;--gold:#f2a900;--ln:#d3e0ea;--ok:#14935a;--bad:#d9472b;--cov:#14213d;--sea1:#1d6fa5;--sea2:#0b3c5d;--land:#3fae7a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1626;--card:#16253d;--tx:#eaf2fb;--mu:#9db2cc;--ac:#35c2cd;--ln:#2a3f5e;--ok:#3ed598;--bad:#ff7a5c}}
+:root[data-theme="dark"]{--bg:#0c1626;--card:#16253d;--tx:#eaf2fb;--mu:#9db2cc;--ac:#35c2cd;--ln:#2a3f5e;--ok:#3ed598;--bad:#ff7a5c}
+*{box-sizing:border-box}html,body{height:auto;margin:0}
+body{background:var(--bg);color:var(--tx);font:400 17px/1.6 "Nunito Sans",system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;margin:.25em 0;line-height:1.15}
+button,select{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:780px;margin:0 auto;padding:14px 16px 44px}
+#hud{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:2px solid var(--ln);display:none}
+#hud .wrap{display:flex;gap:14px;align-items:center;padding:8px 16px;font-weight:800}
+#hud b{flex:1}
+.card{background:var(--card);border:2px solid var(--ln);border-radius:16px;padding:16px;margin:12px 0}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:11px 20px;font-weight:800}
+.btn.gold{background:var(--gold);color:#2b2000}.btn.ghost{background:none;color:var(--tx);border:2px solid var(--ln)}
+.cover{min-height:100vh;color:#fff;display:flex;align-items:center;justify-content:center;padding:22px 16px;background:radial-gradient(ellipse at 50% 120%,#f2a900 0,#c4572a 18%,transparent 55%),linear-gradient(#14213d,#1d3a6b 70%,#0b3c5d);position:relative;overflow:hidden}
+.cv{max-width:520px;text-align:center;position:relative;z-index:1;width:100%}
+.cv h1{font-size:clamp(36px,10vw,60px);letter-spacing:-.5px}
+.cv p{color:#dbe8f7}
+.cv input{width:100%;padding:12px;border-radius:12px;border:2px solid #4a6a9c;background:rgba(10,20,40,.6);color:#fff;font:inherit;text-align:center;margin:10px 0}
+.sil{position:absolute;left:0;right:0;bottom:0;width:100%;height:34%;opacity:.85}
+.sun{font-size:56px;display:block;animation:rise 2.4s ease-out}
+@keyframes rise{from{transform:translateY(40px);opacity:0}}
+.map{position:relative;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,var(--sea1),var(--sea2));aspect-ratio:2/1;border:2px solid var(--ln)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;transform:translate(-50%,-100%);background:var(--card);border:3px solid var(--gold);border-radius:14px;padding:4px 8px;font-weight:800;font-size:13px;white-space:nowrap;text-align:center;line-height:1.25}
+.pin span{display:block;font-size:22px}.pin.d{border-color:var(--ok)}
+.txt{font-size:18px;line-height:1.75}
+.sec{font-weight:800;color:var(--ac);font-family:"Bricolage Grotesque",sans-serif}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--ln);background:var(--card);border-radius:10px;padding:6px 12px;font-weight:700}
+.chip.ans{border-color:var(--gold)}
+.line{min-height:56px;border:2px dashed var(--ln);border-radius:12px;padding:8px;margin:10px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{display:block;width:100%;margin-bottom:10px;background:var(--card);border:2px solid var(--ln);border-radius:12px;padding:10px;font-weight:700;text-align:left}
+.tile.sel{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 25%,var(--card))}
+.tile.done{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,var(--card));pointer-events:none}
+.tile.sk{animation:sk .35s;border-color:var(--bad)}
+@keyframes sk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:11px 14px;border-radius:12px;border:2px solid var(--ln);background:var(--card);font-weight:700}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 22%,var(--card))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,var(--card))}
+.fb{padding:9px 12px;border-radius:10px;margin-top:8px;background:color-mix(in srgb,var(--ok) 14%,var(--card));border-left:5px solid var(--ok)}
+.fb.b{background:color-mix(in srgb,var(--bad) 12%,var(--card));border-color:var(--bad)}
+select{padding:3px 6px;border-radius:8px;border:2px solid var(--gold);background:var(--card);margin:0 3px}
+select.ok{border-color:var(--ok)}select.no{border-color:var(--bad)}
+.steps{display:flex;gap:6px;margin:8px 0}.steps i{flex:1;height:8px;border-radius:5px;background:var(--ln)}.steps i.on{background:var(--gold)}
+.cert{text-align:center;border:5px double var(--gold);background:var(--card);border-radius:18px;padding:24px 14px}
+@media (max-width:480px){.pin{font-size:11px;padding:2px 5px}.pin span{font-size:17px}.txt{font-size:17px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="hud"><div class="wrap"><button class="btn ghost" onclick="home()" aria-label="Kembali ke peta">🗺️ Peta</button><b id="hn"></b><span id="hs"></span><span id="hp"></span></div></div>
+<main id="app"></main>
+<script>
+const $=s=>document.querySelector(s),sh=a=>[...a].sort(()=>Math.random()-.5);
+const D=[
+{id:"bor",n:"Borobudur",e:"🛕",x:38,y:66,loc:"Central Java",
+ idf:"Borobudur Temple is a famous Buddhist temple in Magelang, Central Java, Indonesia.",
+ dsc:"It was built in the 9th century and has nine stacked platforms with a large stupa at the top. The walls are decorated with more than 2,600 relief panels that tell stories about Buddha’s life. Many visitors climb the temple at sunrise to see the mist over the green hills.",
+ v:[["temple","candi"],["stupa","stupa"],["relief","relief (pahatan)"],["sunrise","matahari terbit"]],
+ o:"Borobudur is the largest Buddhist temple in the world.",
+ f:"Borobudur is a [Buddhist] temple in Central Java. It has nine [platforms] and a big stupa on top. Visitors love to watch the [sunrise] from the hilltop.",
+ q:[["Where is Borobudur located?",["Central Java","Bali","South Sulawesi"]],["What do many visitors do at sunrise?",["They climb the temple.","They go surfing.","They visit a funeral."]]]},
+{id:"bal",n:"Bali",e:"🌴",x:55,y:76,loc:"Bali",
+ idf:"Bali is a beautiful island province in Indonesia, known as the Island of the Gods.",
+ dsc:"It has white and black sandy beaches, green rice terraces, and many Hindu temples. Tourists enjoy surfing, watching traditional dances, and eating delicious local food. The people are friendly and the culture is very rich.",
+ v:[["beach","pantai"],["rice terrace","sawah berundak"],["surfing","berselancar"],["culture","budaya"]],
+ o:"Bali has beautiful beaches and green rice terraces.",
+ f:"Bali is known as the Island of the [Gods]. Tourists enjoy [surfing] on its beaches. The island also has green rice [terraces].",
+ q:[["What is Bali known as?",["The Island of the Gods","The Island of Spices","The Island of Coral"]],["Which activity do tourists enjoy in Bali?",["Surfing","Skiing","Ice skating"]]]},
+{id:"tor",n:"Tana Toraja",e:"🏠",x:64,y:46,loc:"South Sulawesi",
+ idf:"Tana Toraja is a highland regency in South Sulawesi, Indonesia.",
+ dsc:"It is famous for its traditional houses called Tongkonan, which have roofs shaped like boats. The Torajan people hold unique funeral ceremonies and carve beautiful wooden statues. The cool mountain air and green rice fields make it a peaceful place.",
+ v:[["highland","dataran tinggi"],["ceremony","upacara"],["traditional house","rumah adat"],["carve","mengukir"]],
+ o:"Tongkonan houses have roofs shaped like boats.",
+ f:"Tana Toraja is a [highland] area in South Sulawesi. The traditional houses are called [Tongkonan]. The Torajan people hold unique funeral [ceremonies].",
+ q:[["What are the traditional houses in Toraja called?",["Tongkonan","Joglo","Honai"]],["What shape are the roofs?",["Like boats","Like pyramids","Like circles"]]]},
+{id:"raj",n:"Raja Ampat",e:"🐠",x:86,y:38,loc:"West Papua",
+ idf:"Raja Ampat is a group of islands in West Papua, Indonesia.",
+ dsc:"It is a paradise for divers because it has some of the richest marine life in the world. Visitors can see colourful fish, coral reefs, and manta rays. The islands also have limestone hills and clear blue water.",
+ v:[["diver","penyelam"],["coral reef","terumbu karang"],["marine life","kehidupan laut"],["clear","jernih"]],
+ o:"Raja Ampat has some of the best coral reefs in the world.",
+ f:"Raja Ampat is a group of [islands] in West Papua. Divers can see colourful fish and coral [reefs]. The water is blue and [clear].",
+ q:[["Where is Raja Ampat?",["West Papua","Central Java","Bali"]],["Why is Raja Ampat a paradise for divers?",["It has rich marine life.","It has snowy mountains.","It has no fish."]]]}];
+const X={bor:{o2:"Many visitors climb the temple at sunrise.",q:["How many platforms does Borobudur have?",["Nine","Three","Twelve"]]},
+bal:{o2:"Tourists enjoy surfing and traditional dances.",q:["Which sentence is true about Bali?",["It has many Hindu temples.","It has no beaches.","It is in West Papua."]]},
+tor:{o2:"The Torajan people carve beautiful wooden statues.",q:["How is the air in Tana Toraja?",["Cool","Very hot","Salty"]]},
+raj:{o2:"Divers can see colourful fish and manta rays.",q:["What can visitors see in Raja Ampat?",["Manta rays","Polar bears","Snow"]]}};
+D.forEach(d=>{d.o2=X[d.id].o2;d.q.push(X[d.id].q)});
+const Sc={name:"Traveler",d:{}};try{const s=JSON.parse(localStorage.getItem('wiq')||'null');if(s)Object.assign(Sc,s)}catch(e){}
+const tot=()=>Object.values(Sc.d).reduce((a,b)=>a+b,0);
+function hud(t){$('#hud').style.display='block';$('#hn').textContent=t;$('#hs').textContent='⭐'+tot()+'/48';$('#hp').textContent='🧭'+Object.keys(Sc.d).length+'/4'}
+function show(h){speechSynthesis&&speechSynthesis.cancel();$('#app').innerHTML='<div class="wrap">'+h+'</div>';window.scrollTo(0,0)}
+let ac;function snd(f,d=.15,t='sine'){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.value=.07;o.connect(g);g.connect(ac.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.stop(ac.currentTime+d)}catch(e){}}
+const sOk=()=>{snd(660,.12);setTimeout(()=>snd(880,.18),110)},sBad=()=>snd(170,.25,'sawtooth');
+function say(t,b){if(!('speechSynthesis' in window)){b.textContent='Suara tidak didukung di perangkat ini';return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}
+
+function cover(){
+ $('#hud').style.display='none';
+ $('#app').innerHTML=`<div class="cover"><svg class="sil" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100V70l40-8 30 18 25-30 20 30 40-34 30 24 45-14 35 26 30-18 40 20 35-10v36z" fill="#0a1f3a"/><path d="M0 100V84l60 6 60-12 80 10 70-8 60 10 70-6v16z" fill="#0b3c5d"/></svg>
+ <div class="cv"><span class="sun">🌅</span><h1>Wonderful Indonesia Quest</h1>
+ <p>Jelajahi Borobudur, Bali, Tana Toraja, dan Raja Ampat. Baca Descriptive Text, susun kalimat, dan kumpulkan Tourism Vocabulary dalam Bahasa Inggris.</p>
+ <input id="nm" maxlength="24" placeholder="Nama kamu (boleh dikosongkan)" aria-label="Nama" value="${Sc.name==='Traveler'?'':Sc.name}">
+ <button class="btn gold" style="font-size:19px;padding:13px 30px" onclick="begin()">Mulai Petualangan</button></div></div>`}
+function begin(){Sc.name=$('#nm').value.trim().replace(/[<>&"']/g,'')||'Traveler';home()}
+
+function home(){
+ hud('Halo, '+Sc.name+'!');
+ const all=D.every(d=>Sc.d[d.id]!==undefined);
+ show(`<h2>Peta Nusantara</h2><p>Pilih destinasi untuk membaca teks dan mengerjakan misinya.</p>
+ <div class="map"><svg viewBox="0 0 400 200" aria-hidden="true"><g fill="var(--land)" opacity=".9"><ellipse cx="60" cy="100" rx="42" ry="14" transform="rotate(40 60 100)"/><ellipse cx="150" cy="135" rx="46" ry="9"/><ellipse cx="220" cy="152" rx="10" ry="5"/><path d="M240 60l30-8 14 18-16 20 14 24-18 14-10-26-14-8z"/><path d="M320 62l60-6 14 24-30 18-30-8-20 10z"/></g></svg>
+ ${D.map(d=>`<button class="pin ${Sc.d[d.id]!==undefined?'d':''}" style="left:${d.x}%;top:${d.y}%" onclick="read('${d.id}')"><span>${d.e}</span>${d.n}${Sc.d[d.id]!==undefined?' ✅':''}</button>`).join('')}</div>
+ ${all?`<div class="card" style="text-align:center"><h3>Semua destinasi selesai! 🎉</h3><button class="btn gold" onclick="cert()">Ambil paspor kamu</button></div>`:''}`)}
+
+function read(id){
+ const d=D.find(x=>x.id===id);hud(d.n);
+ show(`<h2>${d.e} ${d.n}, ${d.loc}</h2>
+ <div class="card txt"><div class="sec">Identification</div><p style="margin:.2em 0 .8em">${d.idf}</p><div class="sec">Description</div><p style="margin:.2em 0">${d.dsc}</p>
+ <button class="btn ghost" id="ls">🔊 Dengarkan</button></div>
+ <div class="card"><b>Kosakata kunci</b> <small>(ketuk untuk mendengar)</small><div class="chips" style="margin-top:8px">${d.v.map(v=>`<button class="chip" data-w="${v[0]}">🔈 ${v[0]} = ${v[1]}</button>`).join('')}</div></div>
+ <button class="btn gold" onclick="mission('${id}',0,0)">Mulai Mission Challenge</button>`);
+ $('#ls').onclick=()=>say(d.idf+' '+d.dsc,$('#ls'));document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>say(b.dataset.w,b))}
+
+const NS=['Sentence Ordering','Fill in the Blanks','Vocabulary Matching','Reading Quiz'];
+function mission(id,k,g){
+ const d=D.find(x=>x.id===id);
+ const nx=(add)=>{g+=add;k+1<4?mission(id,k+1,g):fin(id,g)};
+ const head=`<div class="steps">${[0,1,2,3].map(i=>`<i class="${i<=k?'on':''}"></i>`).join('')}</div><h2>${d.e} ${NS[k]}</h2>`;
+ hud(d.n);
+ if(k===0)order(d,head,nx);else if(k===1)fill(d,head,nx);else if(k===2)match(d,head,nx);else quiz(d,head,nx)}
+const nxBtn=(el,fn)=>{el.insertAdjacentHTML('beforeend','<p><button class="btn" id="nb">Lanjut</button></p>');$('#nb').onclick=fn};
+
+function order(d,head,nx,r=0,acc=0){
+ const O=r?d.o2:d.o,w=O.split(' '),pool=sh(w.map((_,i)=>i));let ans=[],tried=false;
+ show(head+`<p>Kalimat ${r+1} dari 2: susun kata menjadi kalimat yang benar.</p><div class="line" id="an"></div><div class="chips" id="po"></div><div id="fb"></div><p><button class="btn" id="ck">Periksa</button> <button class="btn ghost" id="ht">💡 Petunjuk</button></p>`);
+ const dr=()=>{$('#an').innerHTML=ans.map(i=>`<button class="chip ans" data-a="${i}">${w[i]}</button>`).join('');
+  $('#po').innerHTML=pool.filter(i=>!ans.includes(i)).map(i=>`<button class="chip" data-p="${i}">${w[i]}</button>`).join('');
+  document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{ans=ans.filter(x=>x!=b.dataset.a);dr()});
+  document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ans.push(+b.dataset.p);dr()})};dr();
+ $('#ht').onclick=()=>{$('#fb').innerHTML='<div class="fb">Petunjuk: kalimat dimulai dengan <b>'+w.slice(0,2).join(' ')+'</b></div>'};
+ $('#ck').onclick=()=>{const ok=ans.map(i=>w[i]).join(' ')===O;
+  if(ok){sOk();$('#fb').innerHTML=`<div class="fb"><b>Benar!</b> ${O}</div>`;$('#ck').remove();nxBtn($('#fb'),()=>r?nx(acc+(tried?0:1)):order(d,head,nx,1,tried?0:1))}
+  else{sBad();tried=true;$('#fb').innerHTML='<div class="fb b">Urutannya belum tepat. Mulai dari subjek, lalu verb.</div>'}}}
+
+function fill(d,head,nx){
+ const parts=d.f.split(/\[(.+?)\]/),ans=parts.filter((_,i)=>i%2),bank=sh(ans);let first=true,pts=0,got={};
+ show(head+`<p>Pilih kata yang tepat untuk setiap titik.</p><div class="card txt">${parts.map((p,i)=>i%2?`<select data-i="${(i-1)/2}"><option value="">...</option>${bank.map(b=>`<option>${b}</option>`).join('')}</select>`:p).join('')}</div><div id="fb"></div><p><button class="btn" id="ck">Periksa</button></p>`);
+ $('#ck').onclick=()=>{let all=true;document.querySelectorAll('select').forEach(s=>{const ok=s.value===ans[+s.dataset.i];s.className=ok?'ok':'no';if(ok){s.disabled=true;if(first&&!got[s.dataset.i]){got[s.dataset.i]=1;pts++}}else all=false});
+  first=false;if(all){sOk();$('#fb').innerHTML='<div class="fb"><b>Paragraf lengkap!</b> Kerja bagus.</div>';$('#ck').remove();nxBtn($('#fb'),()=>nx(pts))}
+  else{sBad();$('#fb').innerHTML='<div class="fb b">Ada yang belum tepat (garis merah). Coba lagi.</div>'}}}
+
+function match(d,head,nx){
+ const m={};let sel=null,left=4,pts=0;
+ show(head+`<p>Pilih kata Inggris, lalu pilih artinya.</p><div class="grid2"><div>${sh(d.v.map((_,i)=>i)).map(i=>`<button class="tile" data-k="e${i}">${d.v[i][0]}</button>`).join('')}</div><div>${sh(d.v.map((_,i)=>i)).map(i=>`<button class="tile" data-k="i${i}">${d.v[i][1]}</button>`).join('')}</div></div><div id="fb"></div>`);
+ document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const s=b.dataset.k[0],n=+b.dataset.k.slice(1);if(s==='e')say(d.v[n][0],b);
+  if(!sel||sel.s===s){if(sel)sel.b.classList.remove('sel');sel={s,n,b};b.classList.add('sel');return}
+  const e=s==='e'?n:sel.n,i=s==='i'?n:sel.n,pb=sel.b;sel=null;
+  if(e===i){[b,pb].forEach(x=>{x.classList.remove('sel');x.classList.add('done')});if(!m[e])pts++;sOk();left--;if(!left){$('#fb').innerHTML='<div class="fb"><b>Semua cocok!</b></div>';nxBtn($('#fb'),()=>nx(pts))}}
+  else{m[e]=1;sBad();[b,pb].forEach(x=>{x.classList.remove('sel');x.classList.add('sk');setTimeout(()=>x.classList.remove('sk'),400)})}})}
+
+function quiz(d,head,nx){
+ let n=0,pts=0;
+ const draw=()=>{const q=d.q[n];let miss=false;
+  show(head+`<p><b>Soal ${n+1} dari ${d.q.length}</b></p><div class="card"><h3 style="font-size:20px">${q[0]}</h3><div id="op">${sh(q[1].map((_,i)=>i)).map(i=>`<button class="opt" data-i="${i}">${q[1][i]}</button>`).join('')}</div><div id="fb"></div></div>`);
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+   if(+b.dataset.i===0){b.classList.add('ok');document.querySelectorAll('.opt').forEach(x=>x.disabled=true);sOk();if(!miss)pts++;$('#fb').innerHTML='<div class="fb"><b>Benar!</b></div>';
+    nxBtn($('#fb'),()=>{n++;n<d.q.length?draw():nx(pts)})}
+   else{miss=true;sBad();b.classList.add('no');b.disabled=true;$('#fb').innerHTML='<div class="fb b">Belum tepat. Baca lagi teksnya, lalu coba pilihan lain.</div>'}})};draw()}
+
+function fin(id,g){
+ const d=D.find(x=>x.id===id);Sc.d[id]=g;try{localStorage.setItem('wiq',JSON.stringify(Sc))}catch(e){}hud(d.n);snd(523,.2);setTimeout(()=>snd(784,.3),180);
+ const st=g>=11?3:g>=8?2:1;
+ show(`<div class="card" style="text-align:center"><div style="font-size:56px">${d.e}</div><h2>${d.n} selesai!</h2><p style="font-size:30px;margin:0">${'⭐'.repeat(st)}</p><p>Skor destinasi: <b>${g}/12</b></p><button class="btn gold" onclick="home()">Kembali ke peta</button> <button class="btn ghost" onclick="read('${id}')">Ulangi</button></div>`)}
+
+function cert(){
+ const t=tot(),g=t>=43?'Master Explorer 🥇':t>=31?'Skilled Traveler 🥈':'Rising Tourist 🥉';
+ const txt=`🌏 Wonderful Indonesia Quest: Passport\n${Sc.name} mendapat gelar ${g}\nSkor: ${t}/48\nDestinasi: Borobudur, Bali, Tana Toraja, Raja Ampat`;
+ hud('Paspor');
+ show(`<div class="cert"><div style="font-size:60px">🏆</div><h2>Tourism Passport</h2><p>Diberikan kepada</p><h2 style="font-size:34px">${Sc.name}</h2><p>sebagai <b>${g}</b></p><p>Skor total <b>${t}/48</b></p><p>${D.map(d=>d.e+' '+d.n+' '+Sc.d[d.id]+'/12').join('<br>')}</p></div>
+ <p style="text-align:center"><button class="btn gold" id="cp">Salin paspor</button> <button class="btn ghost" onclick="home()">Kembali ke peta</button></p><p id="cm" style="text-align:center"></p>`);
+ $('#cp').onclick=()=>{const ok=()=>$('#cm').textContent='Tersalin!';const fb=()=>{const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){$('#cm').textContent=txt}a.remove()};
+  try{navigator.clipboard.writeText(txt).then(ok,fb)}catch(e){fb()}}}
+cover();
+</script>
+</body>
+</html>
